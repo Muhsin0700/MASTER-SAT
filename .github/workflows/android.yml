@@ -28,7 +28,10 @@ jobs:
           cache: true
 
       - name: Generate Android project files
-        run: flutter create --platforms=android --project-name master_sat .
+        run: |
+          flutter create --platforms=android --project-name master_sat .
+          # flutter create adds a counter-app test that does not belong to MASTER SAT.
+          rm -f test/widget_test.dart
 
       - name: Install dependencies
         run: flutter pub get
