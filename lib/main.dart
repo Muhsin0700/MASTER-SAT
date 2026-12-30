@@ -410,19 +410,80 @@ class AppSettingsPage extends StatefulWidget {
 class _AppSettingsPageState extends State<AppSettingsPage> {
   String language = 'Русский';
   bool showDegrees = true;
+  bool loading = true;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final prefs = await SharedPreferences.getInstance();
+    if (!mounted) return;
+    setState(() {
+      language = prefs.getString('app_language') ?? 'Русский';
+      showDegrees = prefs.getBool('show_degrees') ?? true;
+      loading = false;
+    });
+  }
+
+  Future<void> _saveLanguage(String value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('app_language', value);
+    if (mounted) setState(() => language = value);
+  }
+
+  Future<void> _saveDegrees(bool value) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool('show_degrees', value);
+    if (mounted) setState(() => showDegrees = value);
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(title: const Text('Настройки приложения')),
-    body: ListView(padding: const EdgeInsets.all(16), children: [
-      Card(child: Column(children: [
-        ListTile(leading: const Icon(Icons.language), title: const Text('Язык приложения'), subtitle: const Text('Выбор языка интерфейса'), trailing: DropdownButton<String>(value: language, items: const ['Русский', 'Тоҷикӣ', 'English'].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(), onChanged: (v) => setState(() => language = v ?? language))),
-        const Divider(height: 1),
-        SwitchListTile(secondary: const Icon(Icons.straighten), title: const Text('Показывать углы в градусах'), value: showDegrees, onChanged: (v) => setState(() => showDegrees = v)),
-      ])),
-      const Card(child: ListTile(leading: Icon(Icons.explore), title: Text('Калибровка компаса'), subtitle: Text('Вдали от металла медленно опиши телефоном несколько восьмёрок. Сними магнитный чехол и повтори, если направление скачет.'))),
-      const Card(child: ListTile(leading: Icon(Icons.info_outline), title: Text('MASTER SAT'), subtitle: Text('Помощник настройки спутниковой антенны. Версия 0.1.0'))),
-      const Padding(padding: EdgeInsets.all(12), child: Text('Выбор языка будет полностью применён ко всем экранам после подключения переводов. Сейчас список языков подготовлен, но интерфейс остаётся на русском.', style: TextStyle(fontSize: 12, color: Colors.black54))),
-    ]),
+    body: loading
+      ? const Center(child: CircularProgressIndicator())
+      : ListView(padding: const EdgeInsets.all(16), children: [
+        Card(child: Column(children: [
+          ListTile(
+            leading: const Icon(Icons.language),
+            title: const Text('Язык приложения'),
+            subtitle: const Text('Выбор сохраняется для следующих запусков'),
+            trailing: DropdownButton<String>(
+              value: language,
+              items: const ['Русский', 'Тоҷикӣ', 'English']
+                .map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+              onChanged: (v) { if (v != null) _saveLanguage(v); },
+            ),
+          ),
+          const Divider(height: 1),
+          SwitchListTile(
+            secondary: const Icon(Icons.straighten),
+            title: const Text('Показывать углы в градусах'),
+            value: showDegrees,
+            onChanged: _saveDegrees,
+          ),
+        ])),
+        const Card(child: ListTile(
+          leading: Icon(Icons.explore),
+          title: Text('Калибровка компаса'),
+          subtitle: Text('Вдали от металла медленно опиши телефоном несколько восьмёрок. Сними магнитный чехол, если направление скачет.'),
+        )),
+        const Card(child: ListTile(
+          leading: Icon(Icons.info_outline),
+          title: Text('MASTER SAT'),
+          subtitle: Text('Помощник настройки спутниковой антенны. Версия 0.1.1'),
+        )),
+        const Padding(
+          padding: EdgeInsets.all(12),
+          child: Text(
+            'Важно: выбор языка сохраняется, но полный перевод всех экранов на таджикский и английский ещё не подключён. Угол в градусах пока используется во всех расчётах.',
+            style: TextStyle(fontSize: 12, color: Colors.black54),
+          ),
+        ),
+      ]),
   );
 }
 
