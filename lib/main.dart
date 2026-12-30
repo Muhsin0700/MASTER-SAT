@@ -453,7 +453,7 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
             subtitle: const Text('Выбор сохраняется для следующих запусков'),
             trailing: DropdownButton<String>(
               value: language,
-              items: const ['Русский', 'Тоҷикӣ', 'English']
+              items: const ['Русский', 'Тоҷикӣ', 'English', 'Oʻzbekcha', 'Қазақша']
                 .map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
               onChanged: (v) { if (v != null) _saveLanguage(v); },
             ),
@@ -474,12 +474,12 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
         const Card(child: ListTile(
           leading: Icon(Icons.info_outline),
           title: Text('MASTER SAT'),
-          subtitle: Text('Помощник настройки спутниковой антенны. Версия 0.1.1'),
+          subtitle: Text('Помощник настройки спутниковой антенны. Версия 0.1.2'),
         )),
         const Padding(
           padding: EdgeInsets.all(12),
           child: Text(
-            'Важно: выбор языка сохраняется, но полный перевод всех экранов на таджикский и английский ещё не подключён. Угол в градусах пока используется во всех расчётах.',
+            'Важно: выбор языка сохраняется. Полный перевод всех экранов на русский, таджикский, английский, узбекский и казахский ещё подключается. Угол в градусах пока используется во всех расчётах.',
             style: TextStyle(fontSize: 12, color: Colors.black54),
           ),
         ),
@@ -509,6 +509,10 @@ class FirstLaunchLanguagePage extends StatelessWidget {
         _languageButton(context, 'Тоҷикӣ', 'Тоҷикӣ'),
         const SizedBox(height: 10),
         _languageButton(context, 'English', 'English'),
+        const SizedBox(height: 10),
+        _languageButton(context, 'Oʻzbekcha', 'Oʻzbekcha'),
+        const SizedBox(height: 10),
+        _languageButton(context, 'Қазақша', 'Қазақша'),
         const SizedBox(height: 14),
         const Text('Этот выбор появится только при первом запуске. Изменить язык позже можно будет в настройках.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, fontSize: 12)),
       ]),
