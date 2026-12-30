@@ -453,7 +453,7 @@ class _AppSettingsPageState extends State<AppSettingsPage> {
             subtitle: const Text('Выбор сохраняется для следующих запусков'),
             trailing: DropdownButton<String>(
               value: language,
-              items: const ['Русский', 'Тоҷикӣ', 'English', 'Oʻzbekcha', 'Қазақша']
+              items: const ['Русский', 'Тоҷикӣ', 'English', 'Oʻzbekcha', 'Қазақша', 'Türkmençe', 'Кыргызча']
                 .map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
               onChanged: (v) { if (v != null) _saveLanguage(v); },
             ),
@@ -513,6 +513,10 @@ class FirstLaunchLanguagePage extends StatelessWidget {
         _languageButton(context, 'Oʻzbekcha', 'Oʻzbekcha'),
         const SizedBox(height: 10),
         _languageButton(context, 'Қазақша', 'Қазақша'),
+        const SizedBox(height: 10),
+        _languageButton(context, 'Türkmençe', 'Türkmençe'),
+        const SizedBox(height: 10),
+        _languageButton(context, 'Кыргызча', 'Кыргызча'),
         const SizedBox(height: 14),
         const Text('Этот выбор появится только при первом запуске. Изменить язык позже можно будет в настройках.', textAlign: TextAlign.center, style: TextStyle(color: Colors.black54, fontSize: 12)),
       ]),
