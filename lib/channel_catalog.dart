@@ -49,7 +49,7 @@ class _ChannelCatalogPageState extends State<ChannelCatalogPage>{
   final list=satChannels.where((c)=>(sat=='Все спутники'||c.sat==sat)&&(!fta||c.access=='FTA')&&(!starOnly||stars.contains(c.name+c.pos))&&(query.isEmpty||('${c.name} ${c.sat} ${c.pos} ${c.freq}').toLowerCase().contains(query))).toList();
   final groups=<String,List<SatChannel>>{};
   for(final c in list){groups.putIfAbsent('${c.sat} • ${c.pos} / ${c.tp}',()=>[]).add(c);}
-  final satOptions=['Все спутники',...{for(final c in satChannels)c.sat}];
+  final satOptions=['Все спутники',...{for(final c in satChannels)c.sat},'56°E'];
   return Scaffold(appBar:AppBar(title:const Text('Каналы и частоты', style: TextStyle(color: Color(0xFFFFB547), fontWeight: FontWeight.bold)),actions:[
    IconButton(tooltip:'Поделиться списком',onPressed:()=>share(list),icon:const Icon(Icons.share)),
    IconButton(tooltip:'Избранное',onPressed:()=>setState(()=>starOnly=!starOnly),icon:Icon(starOnly?Icons.star:Icons.star_border)),
@@ -58,7 +58,7 @@ class _ChannelCatalogPageState extends State<ChannelCatalogPage>{
    const SizedBox(height:10),
    DropdownButtonFormField<String>(value:sat,decoration:const InputDecoration(labelText:'Спутник',filled:true,border:OutlineInputBorder()),items:satOptions.map((s)=>DropdownMenuItem(value:s,child:Text(s))).toList(),onChanged:(v)=>setState(()=>sat=v??sat)),
    SwitchListTile(contentPadding:EdgeInsets.zero,title:const Text('Только открытые каналы (FTA)'),value:fta,onChanged:(v)=>setState(()=>fta=v)),
-   if(sat=='Türksat 42°E'||sat=='Express 80°E') Card(child:ListTile(leading:const Icon(Icons.info_outline),title:Text('$sat — список ожидает проверки'),subtitle:const Text('Пришли фото транспондеров и каналов с ресивера. Добавим только подтверждённые частоты и каналы.'))),
+   if(sat=='Türksat 42°E'||sat=='Express 80°E'||sat=='56°E') Card(child:ListTile(leading:const Icon(Icons.info_outline),title:Text('$sat — список ожидает проверки'),subtitle:const Text('Для этой позиции пока нет подтверждённого списка каналов в каталоге. Добавим только проверенные частоты и каналы.'))),
    const Card(child:ListTile(leading:Icon(Icons.update),title:Text('Дата данных источника'),subtitle:Text('В записях каталога: Al Yah 1 — исходные данные 26.08.2026; новые названия 23.12.2026 (частоты уточняются); NSS 12 — 22.12.2026. Это даты записей, не гарантия актуальности. Онлайн-обновление ещё не подключено.'))),
    Row(children:[Expanded(child:Text('Найдено: ${list.length}',style:const TextStyle(fontWeight:FontWeight.bold))),TextButton(onPressed:()=>setState(()=>picked.addAll(list.map((c)=>c.name+c.pos))),child:const Text('Выбрать все'))]),
    if(groups.isEmpty) const Padding(padding:EdgeInsets.all(24),child:Text('Каналы не найдены.',textAlign:TextAlign.center)),
